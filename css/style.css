@@ -5,7 +5,7 @@
    selector priority. */
 
 :root {
-  --primary: #ED5521;
+  --primary: rgb(237, 85, 33);
   --primary-50: rgba(237, 85, 33, .5);
   --primary-tint: #FDF1ED;
   --ink: #151515;
@@ -94,7 +94,7 @@ a:hover .u-link::after, .u-link:hover::after { background-size: 100% 100%; }
 .hero {
   position: relative; min-height: 72vh; display: flex; align-items: center;
   padding: 64px 0; color: var(--white);
-  background: linear-gradient(90deg, rgba(237, 85, 33, .8) 0%, rgba(237, 85, 33, .9) 35%, rgba(237, 85, 33, .30) 100%),
+  background: linear-gradient(90deg, rgba(237, 85, 33, .8) 0%, rgba(237, 85, 33, .9) 35%, rgba(33, 11, 4, 0.3) 100%),
               url('../images/uvodni.jpg') center / cover no-repeat;
 }
 .hero .container { width: 100%; }
