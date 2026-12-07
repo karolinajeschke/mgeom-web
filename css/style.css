@@ -59,13 +59,15 @@ p { margin: 0; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 20px; }
 
 /* Underline link with animated orange bar */
-.u-link { display: inline-block; color: var(--primary); font-weight: 500; }
-.u-link::after {
-  content: ''; display: block; height: 1px; margin-top: 2px;
-  background: linear-gradient(var(--primary), var(--primary)) left / 0 100% no-repeat, var(--primary-50);
+.u-link {
+  --u-base: var(--primary-50); --u-fill: var(--primary);
+  color: var(--primary); font-weight: 500; padding-bottom: 3px;
+  background: linear-gradient(var(--u-fill), var(--u-fill)) left bottom / 0 1px no-repeat,
+              linear-gradient(var(--u-base), var(--u-base)) left bottom / 100% 1px no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; /* underline every wrapped line */
   transition: background-size .35s;
 }
-a:hover .u-link::after, .u-link:hover::after { background-size: 100% 100%; }
+a:hover .u-link, .u-link:hover { background-size: 100% 1px, 100% 1px; }
 
 /* Icon tile */
 .icon-tile {
@@ -107,12 +109,12 @@ a:hover .u-link::after, .u-link:hover::after { background-size: 100% 100%; }
 .contact-card { display: flex; gap: 24px; padding: 48px 40px; border-right: 1px solid var(--line); }
 .contact-card:last-child { border-right: 0; background: var(--primary); color: var(--white); }
 .contact-card:last-child h2, .contact-card:last-child .u-link { color: var(--white); }
-.contact-card:last-child .u-link::after { background: var(--white); }
+.contact-card:last-child .u-link { --u-base: var(--white); --u-fill: var(--white); }
 .contact-card:last-child .icon-tile { background: transparent; border: 1px solid var(--white); }
 .contact-card h2 { font-size: 24px; line-height: 1.5; margin-bottom: 4px; }
 .contact-card p { font-size: 16px; line-height: 1.6; margin-bottom: 16px; }
 .contact-card .u-link { font-size: 16px; color: var(--ink); }
-.contact-card .u-link::after { background: var(--ink); }
+.contact-card .u-link { --u-base: var(--ink); --u-fill: var(--ink); }
 
 /* ---------- About (profile with chips, photo height matched to text) ---------- */
 .about { padding: 144px 0; }
