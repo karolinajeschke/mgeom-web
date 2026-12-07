@@ -94,7 +94,7 @@ a:hover .u-link::after, .u-link:hover::after { background-size: 100% 100%; }
 .hero {
   position: relative; min-height: 72vh; display: flex; align-items: center;
   padding: 64px 0; color: var(--white);
-  background: linear-gradient(90deg, rgba(33, 11, 4, 0.9) 0%, rgba(33, 11, 4, 0.9) 45%, rgba(33, 11, 4, 0.3) 100%),
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.8) 45%, rgba(0, 0, 0, 0.3) 100%),
               url('../images/uvodni.jpg') center / cover no-repeat;
 }
 .hero .container { width: 100%; }
@@ -114,27 +114,13 @@ a:hover .u-link::after, .u-link:hover::after { background-size: 100% 100%; }
 .contact-card .u-link { font-size: 16px; color: var(--ink); }
 .contact-card .u-link::after { background: var(--ink); }
 
-/* ---------- About (two O nás variants, switchable) ---------- */
+/* ---------- About (profile with chips, photo height matched to text) ---------- */
 .about { padding: 144px 0; }
 .about h2 { margin-bottom: 24px; }
 .about-bio { margin-bottom: 28px; }
-
-/* only the active variant is shown; switch sets body[data-onas] */
-.about-grid { display: none; }
-body[data-onas="v1"] .about-grid.v1 { display: grid; }
-body[data-onas="v2"] .about-grid.v2 { display: grid; }
-
-/* Variant 1 — quote + orange block behind photo */
-.about-grid.v1 { grid-template-columns: 1.15fr 0.85fr; gap: 72px; align-items: stretch; }
-.about-grid.v1 .about-img { position: relative; }
-.about-grid.v1 .about-img img { position: absolute; top: 0; right: 0; width: 100%; max-width: 420px; height: 100%; object-fit: cover; box-shadow: var(--shadow); }
-.about-quote { font-style: normal; }
-.about-author { display: block; margin-top: 16px; color: var(--ink); font-weight: 500; }
-
-/* Variant 2 — profile with chips, photo height matched to text */
-.about-grid.v2 { grid-template-columns: 1.15fr 0.85fr; gap: 72px; align-items: stretch; }
-.about-grid.v2 .about-img { position: relative; }
-.about-grid.v2 .about-img img { position: absolute; top: 0; right: 0; width: 100%; max-width: 420px; height: 100%; object-fit: cover; box-shadow: var(--shadow); }
+.about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 72px; align-items: stretch; }
+.about-grid .about-img { position: relative; }
+.about-grid .about-img img { position: absolute; top: 0; right: 0; width: 100%; max-width: 420px; height: 100%; object-fit: cover; box-shadow: var(--shadow); }
 .about-chips { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
 .chip {
   display: inline-flex; align-items: center; gap: 9px;
@@ -144,22 +130,6 @@ body[data-onas="v2"] .about-grid.v2 { display: grid; }
 .chip::before { content: ''; width: 6px; height: 6px; background: var(--primary); }
 .about-person strong { display: block; color: var(--ink); font-size: 18px; }
 .about-person span { color: var(--body); font-size: 16px; }
-
-/* Floating variant switch (demo only — remove before final export) */
-.variant-switch {
-  position: fixed; bottom: 24px; right: 24px; z-index: 100;
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px; background: var(--white);
-  border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.12);
-}
-.variant-switch span { font-size: 13px; font-weight: 600; color: var(--ink); }
-.variant-switch button {
-  padding: 8px 14px; border: 1px solid var(--line); background: var(--white);
-  color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
-  transition: background .2s, color .2s, border-color .2s;
-}
-.variant-switch button:hover { border-color: var(--primary); }
-.variant-switch button.is-active { background: var(--primary); border-color: var(--primary); color: var(--white); }
 
 /* ---------- Section head (title left, controls right) ---------- */
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 56px; }
@@ -268,8 +238,8 @@ body[data-onas="v2"] .about-grid.v2 { display: grid; }
   .header.open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-card { border-right: 0; border-bottom: 1px solid var(--line); }
-  .about-grid.v1, .about-grid.v2 { grid-template-columns: 1fr; gap: 56px; }
-  .about-grid.v1 .about-img img, .about-grid.v2 .about-img img { position: static; margin: 0 auto; max-width: 440px; height: auto; aspect-ratio: 4 / 5; }
+  .about-grid { grid-template-columns: 1fr; gap: 56px; }
+  .about-grid .about-img img { position: static; margin: 0 auto; max-width: 440px; height: auto; aspect-ratio: 4 / 5; }
   .cta .container { flex-direction: column; text-align: center; }
   .footer-main { grid-template-columns: 1fr 1fr; }
   .services-grid { grid-template-columns: repeat(2, 1fr); }

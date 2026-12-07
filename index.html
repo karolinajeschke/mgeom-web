@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-home" data-onas="v1">
+<body class="page-home">
 
 <header class="header">
   <div class="container">
@@ -42,22 +42,7 @@
   </section>
 
   <section class="about" id="o-nas">
-    <!-- Variant 1 — quote + orange block behind photo -->
-    <div class="container about-grid v1">
-      <div>
-        <h2>20 let zkušeností z oboru, s každodenní prací v terénu</h2>
-        <blockquote class="about-quote" style="margin:0">
-          <p>„Jsem specialista v oboru geodézie s více než 20 lety odborné praxe. Svou práci stavím na profesionalitě, preciznosti a vysoké kvalitě poskytovaných služeb. Díky dlouholetým zkušenostem nabízím spolehlivá a přesná geodetická měření a komplexní řešení v souladu s platnou legislativou i specifickými požadavky klienta. Zajišťuji vytyčování pozemků a staveb, vyhotovení geometrických plánů a další geodetické služby s důrazem na maximální odbornost a spolehlivost.“</p>
-          <cite class="about-author">— Miroslav Marinčič, jednatel</cite>
-        </blockquote>
-      </div>
-      <div class="about-img">
-        <img src="images/miroslav.jpg" alt="Miroslav Marinčič při měření v terénu">
-      </div>
-    </div>
-
-    <!-- Variant 2 — profile with chips -->
-    <div class="container about-grid v2">
+    <div class="container about-grid">
       <div>
         <h2>20 let zkušeností z oboru, s každodenní prací v terénu</h2>
         <p class="about-bio">Jsem specialista v oboru geodézie s více než 20 lety odborné praxe. Svou práci stavím na profesionalitě, preciznosti a vysoké kvalitě poskytovaných služeb. Nabízím spolehlivá a přesná měření a komplexní řešení v souladu s platnou legislativou i specifickými požadavky klienta.</p>
@@ -243,30 +228,7 @@
   <div class="footer-bottom">Copyright © MGeom s.r.o. | Designed by <a href="#top">IT - Hospital</a></div>
 </footer>
 
-<!-- Demo-only switch for the two O nás variants — remove this block before final export -->
-<div class="variant-switch" role="group" aria-label="Verze sekce O nás">
-  <span>O nás:</span>
-  <button type="button" data-variant="v1">Verze 1</button>
-  <button type="button" data-variant="v2">Verze 2</button>
-</div>
-
 <script>
-  // O nás variant switch (demo only)
-  (function () {
-    const sw = document.querySelector('.variant-switch');
-    const params = new URLSearchParams(location.search);
-    const fromUrl = params.get('verze');
-    const setVariant = (v) => {
-      document.body.setAttribute('data-onas', v);
-      sw.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b.dataset.variant === v));
-    };
-    sw.addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (btn) setVariant(btn.dataset.variant);
-    });
-    setVariant(fromUrl === '2' ? 'v2' : fromUrl === '1' ? 'v1' : document.body.getAttribute('data-onas') || 'v1');
-  })();
-
   // Mobile menu
   const header = document.querySelector('.header');
   const toggle = document.querySelector('.menu-toggle');
