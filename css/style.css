@@ -1,7 +1,7 @@
 /* MGeom — styles for every page of the site.
    Where pages style the same selector differently, each version is limited to its
    pages with :where(.page-home), :where(.page-ponikla), :where(.page-repy) or
-   :where(.page-ponikla, .page-repy) (the body classes); :where() keeps the original
+   :where(.page-ponikla, .page-repy, .page-legal) (the body classes); :where() keeps the original
    selector priority. */
 
 :root {
@@ -213,6 +213,24 @@ a:hover .u-link, .u-link:hover { background-size: 100% 1px, 100% 1px; }
 }
 .project-meta img { width: 20px; height: 20px; }
 
+/* ---------- Legal pages (subpages/gdpr.html, cookies.html) ---------- */
+.legal-page { padding: 80px 0 120px; }
+.legal-wrap { max-width: 800px; }
+.legal-wrap .breadcrumb { display: flex; width: fit-content; }
+.legal-wrap h1 { font-size: 46px; line-height: 1.2; margin-bottom: 12px; }
+.legal-updated { font-size: 16px; margin-bottom: 48px; }
+.legal-wrap h2 { font-size: 24px; line-height: 1.4; margin: 48px 0 16px; }
+.legal-wrap p, .legal-wrap li { font-size: 17px; line-height: 1.7; }
+.legal-wrap p { margin-bottom: 16px; }
+.legal-wrap ul { margin: 0 0 16px; padding-left: 22px; }
+.legal-wrap li { margin-bottom: 6px; }
+.legal-wrap li::marker { color: var(--primary); }
+.legal-wrap strong { color: var(--ink); }
+.legal-wrap a:not(.breadcrumb) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.legal-wrap a:not(.breadcrumb):hover { color: var(--primary); }
+/* Placeholder the client must fill in before launch */
+.todo { background: var(--primary-tint); color: var(--primary); padding: 0 4px; }
+
 /* ---------- Footer ---------- */
 :where(.page-home) .footer { background: var(--ink); color: var(--body); }
 .footer-main { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; gap: 48px; padding: 72px 0; }
@@ -225,6 +243,9 @@ a:hover .u-link, .u-link:hover { background-size: 100% 1px, 100% 1px; }
 .footer-company { color: #B9B9B9; font-size: 16px; line-height: 1.8; }
 .footer-bottom { padding: 32px 0; border-top: 1px solid #333; text-align: center; font-size: 15px; color: #B9B9B9; }
 .footer-bottom a { color: var(--white); text-decoration: underline; }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-bottom: 12px; }
+.footer-legal a { color: #B9B9B9; text-decoration: none; transition: color .3s; }
+.footer-legal a:hover, .footer-legal a[aria-current] { color: var(--white); }
 
 /* ---------- Breakpoints (Webflow-style: 991 / 767 / 479) ---------- */
 @media (max-width: 991px) {
@@ -276,11 +297,11 @@ a:hover .u-link, .u-link:hover { background-size: 100% 1px, 100% 1px; }
 }
 
 /* ========== Project detail pages (subpages/) ========== */
-:where(.page-ponikla, .page-repy) h1 { font-size: 55px; line-height: 1.273; }
-:where(.page-ponikla, .page-repy) h2 { font-size: 38px; line-height: 1.421; }
-:where(.page-ponikla, .page-repy) h3 { font-size: 24px; line-height: 1.5; }
-:where(.page-ponikla, .page-repy) .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
-:where(.page-ponikla, .page-repy) .section { padding: 160px 0 144px; }
+:where(.page-ponikla, .page-repy, .page-legal) h1 { font-size: 55px; line-height: 1.273; }
+:where(.page-ponikla, .page-repy, .page-legal) h2 { font-size: 38px; line-height: 1.421; }
+:where(.page-ponikla, .page-repy, .page-legal) h3 { font-size: 24px; line-height: 1.5; }
+:where(.page-ponikla, .page-repy, .page-legal) .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+:where(.page-ponikla, .page-repy, .page-legal) .section { padding: 160px 0 144px; }
 
 /* ---------- Project detail ---------- */
 .project-detail { padding: 80px 0 120px; }
@@ -317,7 +338,7 @@ a:hover .u-link, .u-link:hover { background-size: 100% 1px, 100% 1px; }
 .sym-hatch { width: 24px; height: 16px; background: repeating-linear-gradient(90deg, #C08A3A 0 2px, transparent 2px 7px); }
 
 /* ---------- Footer ---------- */
-:where(.page-ponikla, .page-repy) .footer { padding-top: 90px; background: var(--ink); color: var(--body); }
+:where(.page-ponikla, .page-repy, .page-legal) .footer { padding-top: 90px; background: var(--ink); color: var(--body); }
 .footer-contacts { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #474747; }
 .footer-contact { display: flex; align-items: center; gap: 24px; padding: 32px 48px; border-right: 1px solid #474747; }
 .footer-contact:last-child { border-right: 0; }
@@ -326,7 +347,7 @@ a:hover .u-link, .u-link:hover { background-size: 100% 1px, 100% 1px; }
 
 /* ---------- Breakpoints ---------- */
 @media (max-width: 991px) {
-  :where(.page-ponikla, .page-repy) h1 { font-size: 46px; line-height: 1.3; }
+  :where(.page-ponikla, .page-repy, .page-legal) h1 { font-size: 46px; line-height: 1.3; }
   .detail-meta { grid-template-columns: 1fr; }
   .footer-contacts { grid-template-columns: 1fr; }
   .footer-contact { border-right: 0; border-bottom: 1px solid #474747; }
@@ -334,14 +355,15 @@ a:hover .u-link, .u-link:hover { background-size: 100% 1px, 100% 1px; }
 }
 
 @media (max-width: 767px) {
-  .detail-head h1 { font-size: 34px; }
+  .detail-head h1, .legal-wrap h1 { font-size: 34px; }
+  .legal-page { padding: 48px 0 80px; }
   .project-detail { padding: 48px 0 80px; }
   .legend { padding: 28px; }
 }
 
 @media (max-width: 479px) {
-  .detail-head h1 { font-size: 28px; }
-  :where(.page-ponikla, .page-repy) .container { padding: 0 16px; }
+  .detail-head h1, .legal-wrap h1 { font-size: 28px; }
+  :where(.page-ponikla, .page-repy, .page-legal) .container { padding: 0 16px; }
   .footer-contact { padding: 24px; }
 }
 :where(.page-repy) .legend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
