@@ -183,7 +183,7 @@ a:hover .u-link, .u-link:hover { background-size: 100% 1px, 100% 1px; }
 .projects-track::-webkit-scrollbar { display: none; }
 .project-card {
   flex: 0 0 calc((100% - 2 * var(--gutter)) / 2.6); scroll-snap-align: start;
-  aspect-ratio: 1 / 1; overflow: hidden; display: flex; flex-direction: column;
+  overflow: hidden; display: flex; flex-direction: column;
   background: var(--white); box-shadow: var(--shadow); transition: transform .3s;
   color: inherit; text-decoration: none;
 }
@@ -200,9 +200,11 @@ a:hover .u-link, .u-link:hover { background-size: 100% 1px, 100% 1px; }
 .project-card.is-cta h3 { margin-bottom: 12px; }
 .project-card.is-cta p { max-width: 320px; margin-bottom: 24px; color: var(--body); font-size: 16px; }
 .project-cta-email { margin-top: 12px; color: var(--ink); font-size: 16px; font-weight: 500; }
-.project-img { flex: 0 0 50%; min-height: 0; overflow: hidden; background: var(--white); }
+/* Image keeps a fixed ratio; the body grows with the title, and the flex row stretches every card
+   to the tallest one, so text is never cut off and the date line stays aligned. */
+.project-img { flex: none; aspect-ratio: 2 / 1; overflow: hidden; background: var(--white); }
 .project-img img { width: 100%; height: 100%; object-fit: cover; }
-.project-body { flex: 0 0 50%; min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: 24px 32px; }
+.project-body { flex: 1 1 auto; display: flex; flex-direction: column; padding: 24px 32px; }
 .project-body h3 { margin-bottom: 8px; }
 .project-meta {
   display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 20px;
